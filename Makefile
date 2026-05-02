@@ -110,6 +110,24 @@ endif
 	@echo
 	@echo "Checking for incorrect conditional trait interface overrides..."
 	@./utility.sh all --check-conditional-trait-interface-overrides
+	@echo
+	@echo "Checking for sync risks in trait implementations..."
+	@./utility.sh all --check-sync-risk
+	@echo
+	@echo "Checking Activity semantics..."
+	@./utility.sh all --check-activity-semantics
+
+check-sync-risk: all
+	@echo
+	@echo "Checking for sync risks in trait implementations..."
+	@./utility.sh all --check-sync-risk
+
+check-activity-semantics: all
+	@echo
+	@echo "Checking Activity semantics..."
+	@./utility.sh all --check-activity-semantics
+
+check-tests: tests
 
 check-scripts:
 	@echo
@@ -175,6 +193,15 @@ help:
 	@echo 'to check the engine and official mod dlls for code style violations, run:'
 	@echo '  make check'
 	@echo
+	@echo 'to run unit tests, run:'
+	@echo '  make tests'
+	@echo
+	@echo 'to check for sync risks only, run:'
+	@echo '  make check-sync-risk'
+	@echo
+	@echo 'to check for Activity queueing issues only, run:'
+	@echo '  make check-activity-semantics'
+	@echo
 	@echo 'to compile and install Red Alert, Tiberian Dawn, and Dune 2000 run:'
 	@echo '  make [prefix=/foo] [TARGETPLATFORM=unix-generic] install'
 	@echo
@@ -197,4 +224,4 @@ help:
 
 .SUFFIXES:
 
-.PHONY: all clean check check-scripts test version install install-linux-shortcuts install-linux-appdata install-man help
+.PHONY: all clean check check-scripts check-sync-risk check-activity-semantics check-tests test tests version install install-linux-shortcuts install-linux-appdata install-man help
