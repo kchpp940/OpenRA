@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Frozen;
+using OpenRA.Activities;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Common.Traits
@@ -66,7 +67,7 @@ namespace OpenRA.Mods.Common.Traits
 		public void Panic()
 		{
 			if (!Panicking)
-				self.CancelActivity();
+				self.CancelCurrentAndClear();
 
 			panicStartedTick = self.World.WorldTick;
 		}
@@ -78,7 +79,7 @@ namespace OpenRA.Mods.Common.Traits
 
 			if (self.World.WorldTick >= panicStartedTick + info.PanicDuration)
 			{
-				self.CancelActivity();
+				self.CancelCurrentAndClear();
 				panicStartedTick = 0;
 			}
 		}
@@ -91,7 +92,7 @@ namespace OpenRA.Mods.Common.Traits
 			// Note: This is just a modified copy of Mobile.Nudge
 			var cell = mobile.GetAdjacentCell(self.Location, avoidTerrainFilter);
 			if (cell != null)
-				self.QueueActivity(false, mobile.MoveTo(cell.Value, 0));
+				self.CancelCurrentAndReplace(mobile.MoveTo(cell.Value, 0));
 		}
 
 		void INotifyDamage.Damaged(Actor self, AttackInfo e)

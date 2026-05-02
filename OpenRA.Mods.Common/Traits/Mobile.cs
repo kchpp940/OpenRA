@@ -872,7 +872,7 @@ namespace OpenRA.Mods.Common.Traits
 
 			if (self.IsIdle)
 			{
-				self.QueueActivity(false, new Nudge(blocking));
+				self.CancelCurrentAndReplace(new Nudge(blocking));
 				return;
 			}
 
@@ -942,7 +942,7 @@ namespace OpenRA.Mods.Common.Traits
 
 			// TODO: This should only cancel activities queued by this trait
 			else if (order.OrderString == "Stop")
-				self.CancelActivity();
+				self.CancelCurrentAndClear();
 			else if (order.OrderString == "Scatter")
 			{
 				self.QueueActivity(order.Queued, new Nudge(self));
