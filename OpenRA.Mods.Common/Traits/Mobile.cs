@@ -942,7 +942,14 @@ namespace OpenRA.Mods.Common.Traits
 
 			// TODO: This should only cancel activities queued by this trait
 			else if (order.OrderString == "Stop")
+			{
+				// We don't want Stop orders to cancel Resupply activity.
+				// Resupply is always either the main activity or a child of ReturnToBase.
+				if (self.CurrentActivity is Resupply || self.CurrentActivity is ReturnToBase)
+					return;
+
 				self.CancelCurrentAndClear();
+			}
 			else if (order.OrderString == "Scatter")
 			{
 				self.QueueActivity(order.Queued, new Nudge(self));
